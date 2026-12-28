@@ -1,0 +1,6 @@
+# Local tooling and Freebuff preview scaffolding
+node_modules/
+.wrangler/
+manifest.json
+site.json
+worker.js

@@ -1,0 +1,13 @@
+{
+  "name": "grief-intent-use-cases",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site for grief's Discord privileged intents use-case review.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.166.0"
+  }
+}
