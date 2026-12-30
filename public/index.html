@@ -20,9 +20,6 @@
 <style>
   :root {
     --bg: #0a0711;
-    --ink: #0b0814;
-    --surface: #120e1d;
-    --surface-2: #191327;
     --text: #f0ecfa;
     --muted: #a69cb8;
     --dim: #81769b;
@@ -592,6 +589,11 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="discord-icon" viewBox="0 0 24 24">
+    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+  </symbol>
+</svg>
 
 <header class="topbar shell">
   <a class="brand" href="#top" aria-label="grief — Privileged Intents Use Cases">
@@ -607,7 +609,7 @@
   <div class="top-actions">
     <a class="quiet" href="https://grief.lat">grief.lat</a>
     <a class="btn btn-primary btn-sm" href="https://grief.lat/invite" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#discord-icon"></use></svg>
       Add to Discord
     </a>
   </div>
@@ -620,7 +622,7 @@
     <p class="subtitle">Why grief needs Server Members, Presence and Message Content, and how each intent works inside a real Discord server.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="https://grief.lat/invite" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#discord-icon"></use></svg>
         Add to Discord
       </a>
       <a class="btn btn-outline" href="https://grief.lat">
@@ -632,7 +634,7 @@
       <span><b>3</b> intents</span>
       <span class="sep">·</span>
       <span><b>7</b> live screenshots</span>
-      <span class="status"><i></i>Captured December 28, 2026</span>
+      <span class="status"><i></i>Captured December 28–30, 2026</span>
     </div>
     <div class="resource-row">
       <span class="resource-label">Resources</span>
@@ -646,7 +648,7 @@
   <div class="facts" aria-label="Page facts">
     <div class="fact"><strong>Application</strong><span>grief — community, moderation, security and economy bot</span></div>
     <div class="fact"><strong>Intent requests</strong><span>Server Members · Presence · Message Content</span></div>
-    <div class="fact"><strong>Evidence</strong><span>Live screenshots from a Discord test server, December 28, 2026</span></div>
+    <div class="fact"><strong>Evidence</strong><span>Live screenshots from a Discord test server, December 28–30, 2026</span></div>
   </div>
 
   <nav class="toc" aria-label="Sections">
@@ -681,17 +683,17 @@
     <h3>Screenshots from ryan's server</h3>
 
     <figure class="shot">
-      <a href="assets/server-members-welcome.jpg" target="_blank" rel="noopener"><img src="assets/server-members-welcome.jpg" alt="Discord channel #welcome in ryan's server showing grief welcome cards for a new member, a live Members: 3 counter channel and the member list." loading="lazy" decoding="async"></a>
+      <a href="assets/server-members-welcome.jpg" target="_blank" rel="noopener"><img src="assets/server-members-welcome.jpg" alt="Discord channel #welcome in ryan's server showing grief welcome cards for a new member, a live Members: 3 counter channel and the member list." loading="lazy" decoding="async" width="1860" height="1030"></a>
       <figcaption><b>Welcome messages and live member counter.</b> In <code>#welcome</code>, grief posted a welcome card for a joining test member. Two matching cards appear because the join test was repeated while setting up the demo. The bot keeps the <code>Members: 3</code> voice channel name in sync with the server's member count. The member list on the right (owner, online, offline) is the data that powers welcome, autorole and counter features.</figcaption>
     </figure>
 
     <figure class="shot">
-      <a href="assets/server-members-verify.jpg" target="_blank" rel="noopener"><img src="assets/server-members-verify.jpg" alt="Discord channel #verify showing a verification panel posted by grief with a green Verify button." loading="lazy" decoding="async"></a>
+      <a href="assets/server-members-verify.jpg" target="_blank" rel="noopener"><img src="assets/server-members-verify.jpg" alt="Discord channel #verify showing a verification panel posted by grief with a green Verify button." loading="lazy" decoding="async" width="1860" height="1030"></a>
       <figcaption><b>Verification gate.</b> The verification panel in <code>#verify</code> holds new members until they press <b>Verify</b>. Server staff choose the required role, account-age rules and messages. This depends on seeing the member join and their account details.</figcaption>
     </figure>
 
     <figure class="shot">
-      <a href="assets/server-members-logs.jpg" target="_blank" rel="noopener"><img src="assets/server-members-logs.jpg" alt="Discord channel #logs showing grief log cards for roles changed, member left and member joined." loading="lazy" decoding="async"></a>
+      <a href="assets/server-members-logs.jpg" target="_blank" rel="noopener"><img src="assets/server-members-logs.jpg" alt="Discord channel #logs showing grief log cards for roles changed, member left and member joined." loading="lazy" decoding="async" width="1860" height="1030"></a>
       <figcaption><b>Join, leave and role change logs.</b> <code>#logs</code> records member joined and member left events with the live member count (<code>members: 3</code>, <code>members: 4</code>), plus role changes such as <code>member</code>, <code>Verified</code> and <code>owner</code> being added to a member. These logs depend on receiving member join, leave and update events.</figcaption>
     </figure>
 
@@ -733,17 +735,17 @@
     <h3>Screenshots from ryan's server</h3>
 
     <figure class="shot">
-      <a href="assets/presence-vanity-commands.jpg" target="_blank" rel="noopener"><img src="assets/presence-vanity-commands.jpg" alt="Discord channel #cmds showing vanity set, vanity channel, vanity role add and counter add online commands with grief replies." loading="lazy" decoding="async"></a>
-      <figcaption><b>Setting up the presence demo.</b> In <code>#cmds</code>, staff run <code>@grief role create repping</code>, <code>@grief vanity set grief</code>, <code>@grief vanity channel #welcome</code>, <code>@grief vanity role add @repping</code> and <code>@grief counter add online Online: {count}</code>. grief replies to each command with the result.</figcaption>
+      <a href="assets/presence-vanity-commands.jpg" target="_blank" rel="noopener"><img src="assets/presence-vanity-commands.jpg" alt="Discord channel #cmds showing vanity set, vanity channel, vanity role add and counter add online commands with grief replies." loading="lazy" decoding="async" width="1860" height="1030"></a>
+      <figcaption><b>Setting up the presence demo.</b> In <code>#cmds</code>, the presence demo is configured: the <code>@repping</code> role is created, the vanity word is set to <code>grief</code>, vanity awards go to <code>#welcome</code>, the <code>@repping</code> role is linked to the vanity word, and the online counter channel is created with <code>Online: {count}</code>. grief replies to each step with the result. The same settings are made with the slash commands <code>/server-tools vanity set</code>, <code>/server-tools vanity channel</code>, <code>/server-tools vanity role add</code> and <code>/server-tools counter add online</code>.</figcaption>
     </figure>
 
     <figure class="shot">
-      <a href="assets/presence-vanity-welcome.jpg" target="_blank" rel="noopener"><img src="assets/presence-vanity-welcome.jpg" alt="Discord channel #welcome showing grief thanking ryan for repping grief. The sidebar shows ryan's custom status grief and an Online: 1 channel." loading="lazy" decoding="async"></a>
+      <a href="assets/presence-vanity-welcome.jpg" target="_blank" rel="noopener"><img src="assets/presence-vanity-welcome.jpg" alt="Discord channel #welcome showing grief thanking ryan for repping grief. The sidebar shows ryan's custom status grief and an Online: 1 channel." loading="lazy" decoding="async" width="1860" height="1030"></a>
       <figcaption><b>Custom status detected through presence.</b> ryan's custom status says <code>grief</code>. grief saw that status through the Presence intent, gave the <code>@repping</code> role, and posted <code>@ryan thanks for repping grief!</code> in <code>#welcome</code>. The sidebar shows ryan's <code>grief</code> custom status, and the presence-based <code>Online: 1</code> counter channel next to <code>Members: 3</code>.</figcaption>
     </figure>
 
     <figure class="shot">
-      <a href="assets/presence-vanity-logs.jpg" target="_blank" rel="noopener"><img src="assets/presence-vanity-logs.jpg" alt="Discord channel #logs showing role created for @repping, channel created for Online: 1, and roles changed adding @repping to ryan." loading="lazy" decoding="async"></a>
+      <a href="assets/presence-vanity-logs.jpg" target="_blank" rel="noopener"><img src="assets/presence-vanity-logs.jpg" alt="Discord channel #logs showing role created for @repping, channel created for Online: 1, and roles changed adding @repping to ryan." loading="lazy" decoding="async" width="1860" height="1030"></a>
       <figcaption><b>Role award recorded in the server log.</b> The <code>#logs</code> channel shows the <code>@repping</code> role being created, the <code>Online: 1</code> counter channel being created, and then <b>roles changed</b>: <code>member: ryan — dearlyunloved</code> · <code>added: @repping</code> at 1:26 PM, right after the custom status changed.</figcaption>
     </figure>
 
@@ -768,33 +770,40 @@
       <span class="pill">Message Content</span>
     </div>
 
-    <p class="lead">grief reads message text for prefix and mention commands, automatic moderation, keyword replies and other server tools. Members can use slash commands without this intent, but many classic commands and message-based automations need the text of a message.</p>
+    <p class="lead">grief reads message text to protect servers and run features that must see messages members send to each other. Slash commands already cover every member-facing command, and mentions, replies and DMs work without this intent. Message Content is requested only for the features below, which cannot work from a command because they must read messages that are not addressed to the bot.</p>
 
     <h3>What grief uses it for</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>Mention-prefix commands</strong><span>Members trigger commands by mentioning the bot, such as <code>@grief role create member</code> or <code>@grief verify quicksetup</code>, including text arguments and channel or role mentions.</span></div>
-      <div class="feature"><strong>Auto-moderation and guards</strong><span>Detect spam, caps, mass mentions, invites, scam links, blocked words, emoji spam and other unwanted text. Link, ad and name filters work the same way.</span></div>
-      <div class="feature"><strong>Custom commands and auto replies</strong><span>Server staff configure custom commands, autoresponders, autoreacts and keyword highlights that read message text and reply or react.</span></div>
-      <div class="feature"><strong>Message-based community tools</strong><span>Starboard posts, quotes, counting, AFK replies, tickets, suggestions, applications, confessions, reminders and message logs all start from a message.</span></div>
+      <div class="feature"><strong>Auto-moderation</strong><span>Reads every message in protected channels and catches spam, excessive caps, mass mentions, Discord invites and links. Staff choose the thresholds and the action: delete, warn, timeout, kick or ban.</span></div>
+      <div class="feature"><strong>Word filters, ad guard and link guard</strong><span>Staff add their own blocked words. The ad guard blocks invite spam, advertising phrases and unauthorized links. The link guard deletes scam and phishing links before anyone clicks them.</span></div>
+      <div class="feature"><strong>Watchlist and message logs</strong><span>Staff see what a watched member writes, including edits and deletions. The server log records message edit and delete events with the before and after text, author, channel and a jump link.</span></div>
+      <div class="feature"><strong>Keyword auto-replies and text tools</strong><span>When any member writes a trigger word or phrase, grief replies or reacts. Starboard, quotes, counting, AFK replies, tickets, suggestions, applications, confessions and reminders also start from member text.</span></div>
     </div>
 
     <div class="callout">
-      <strong>How message content is handled.</strong> The bot processes message text live to run commands and filters. Where a feature needs to keep text (for example ticket transcripts, application answers, suggestions or reminders), it stores that text in the bot's own database outside Discord. grief does not sell message content and does not use it to train machine learning or AI models. Users can request deletion of their bot records through <a href="https://grief.lat/data-deletion">grief.lat/data-deletion</a> or the <a href="https://grief.lat/support">support server</a>; server-owned data such as ticket transcripts and applications is removed by the server owner.
+      <strong>Why slash commands, mentions and DMs are not enough.</strong> Every grief command is a slash command, built with app command options. grief also handles @mentions, replies to its messages and DMs, and none of these need the Message Content intent. Those paths only reach messages that are sent to the bot. A filter, a link guard or a keyword auto-reply must read messages that members send to each other, and a message log must read a message before and after an edit. A member who posts spam or a scam link does not run a slash command, so moderation and security cannot depend on app commands. Mention-prefix commands are not part of this request.
+    </div>
+
+    <div class="callout">
+      <strong>How message content is handled.</strong> The bot processes message text live to run moderation checks, filters, auto-replies and logs. Where a feature needs to keep text (for example message logs, watchlist alerts, ticket transcripts, application answers, suggestions or reminders), it stores that text in the bot's own database outside Discord. grief does not sell message content and does not use it to train machine learning or AI models. Users can request deletion of their bot records through <a href="https://grief.lat/data-deletion">grief.lat/data-deletion</a> or the <a href="https://grief.lat/support">support server</a>; server-owned data such as ticket transcripts and applications is removed by the server owner.
     </div>
 
     <h3>Screenshots from ryan's server</h3>
 
     <figure class="shot">
-      <a href="assets/message-content-cmds.jpg" target="_blank" rel="noopener"><img src="assets/message-content-cmds.jpg" alt="Discord channel #cmds showing ryan running @grief verify quicksetup and @grief logging channel #logs, with grief replies and the verification panel." loading="lazy" decoding="async"></a>
-      <figcaption><b>Mention-prefix commands parsed from message text.</b> In <code>#cmds</code>, ryan writes <code>@grief verify quicksetup</code>. grief reads the mention and arguments from message text, sets up verification, posts the panel and replies that it created <code>@Verified</code>. Below, the slash command <code>/server-bot checks logs</code> shows the logging settings panel; then <code>@grief logging channel #logs</code> makes grief read the channel mention and reply <code>logs go to # logs.</code> Slash commands appear alongside the mention commands for comparison.</figcaption>
+      <a href="assets/message-content-logs.jpg" target="_blank" rel="noopener"><img src="assets/message-content-logs.jpg" alt="Discord channel #logs in ryan's server showing a grief message edited log card with author ryan — grievinglover, channel #cmds, before and after text and a jump link." loading="lazy" decoding="async" width="1918" height="1030"></a>
+      <figcaption><b>Message edit log built from message text.</b> In <code>#logs</code>, grief posted a <b>message edited</b> entry for an edit in <code>#cmds</code>: <code>author: ryan — grievinglover</code>, <code>channel: #cmds</code>, <code>before: grief message log check: original text</code>, <code>after: grief message log check: original text (edited for the log)</code>, with <code>jump: open message</code>. The log also records message deletes, bulk purges, joins, leaves and role changes. The edit and delete entries need the message text, because Discord does not send the original or removed text without the Message Content intent.</figcaption>
     </figure>
 
     <h3>Commands shown</h3>
     <div class="commands">
-      <code>@grief verify quicksetup</code>
-      <code>@grief logging channel #logs</code>
-      <code>@grief role create member</code>
-      <code>@grief autorole add @role</code>
+      <code>/security automod info</code>
+      <code>/security automod log</code>
+      <code>/security automod filter</code>
+      <code>/security automod adguard</code>
+      <code>/security automod links</code>
+      <code>/security automod shadow</code>
+      <code>/security antinuke watchlist</code>
       <code>/server-bot checks logs</code>
     </div>
   </section>
@@ -809,7 +818,7 @@
     </div>
     <div class="privacy-copy">
       <p><b>Presence data.</b> Presence data is stored outside Discord and is not kept for 30 days or less. Server staff choose whether playtime tracking, vanity rewards and online counters are enabled. There is no per-user opt-out for presence tracking; users can request deletion of their stored presence data.</p>
-      <p><b>Message content.</b> Message text is read to run the features above. Some features keep message text in the bot's database (for example tickets, applications, suggestions and reminders). Message content is not sold and is not used to train AI models. Users can request deletion of their bot records; server-owned data such as ticket transcripts and applications is removed by the server owner.</p>
+      <p><b>Message content.</b> Message text is read to run the features above, including automatic moderation, filters, link checks, keyword auto-replies and message logs. Some features keep message text in the bot's database (for example message logs, ticket transcripts, applications, suggestions and reminders). Message content is not sold and is not used to train AI models. Users can request deletion of their bot records; server-owned data such as ticket transcripts and applications is removed by the server owner.</p>
       <p><b>Deletion contact.</b> Use the request form at <a href="https://grief.lat/data-deletion">grief.lat/data-deletion</a>, or open a ticket in the <a href="https://grief.lat/support">support server</a> (<a href="https://discord.gg/grieff">discord.gg/grieff</a>). The deletion page explains what a request covers: the site removes the saved server list and email, and the team removes bot data such as levels, economy, reminders and profiles within 30 days. Server-owned data is removed by the server owner. The Privacy Policy is at <a href="https://grief.lat/privacy">grief.lat/privacy</a>.</p>
     </div>
   </section>
@@ -821,7 +830,7 @@
       <img src="assets/grief-icon.png" alt="" width="24" height="24">
       <span>grief</span>
     </a>
-    <p>Privileged Intents Use Cases · Screenshots captured from a live Discord server on December 28, 2026 · <span class="footer-domain">discord.grief.lat</span></p>
+    <p>Privileged Intents Use Cases · Screenshots captured from a live Discord server, December 28–30, 2026 · <span class="footer-domain">discord.grief.lat</span></p>
   </div>
   <div class="footer-links">
     <a href="https://grief.lat">grief.lat</a>
