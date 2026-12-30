@@ -7,7 +7,7 @@ Live URL: <https://discord.grief.lat>
 ## Files
 
 - `public/index.html` — the page (HTML and styles, no build step).
-- `public/assets/` — seven Discord screenshots and the grief icon.
+- `public/assets/` — seven Discord screenshots, the grief icon, and the `grief` logo SVGs for the dark and light themes.
 - `public/icon.png` — favicon.
 - `wrangler.jsonc` — Cloudflare Workers configuration (static assets Worker `grief-intent-use-cases`, custom domain `discord.grief.lat`).
 
@@ -49,6 +49,6 @@ No secrets, bindings or environment variables are needed.
 
 ## Notes
 
-- The page uses the Poppins font from Google Fonts and falls back to system sans-serif if it is unavailable.
+- The page follows the docs.grief.lat look: dark theme by default with a light theme toggle, left section sidebar, right "On this page" rail and a mobile navigation drawer. It uses the Outfit, Unbounded and JetBrains Mono fonts from Google Fonts and falls back to system fonts if they are unavailable.
 - Internal section anchors used in the Discord Developer Portal form: `#server-members`, `#presence`, `#message-content`, `#privacy`.
 - Deletion and privacy wording follows <https://grief.lat/privacy> and <https://grief.lat/data-deletion>. Update the page if those policies change.

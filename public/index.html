@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Unbounded:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('grief-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+<script>try{if(localStorage.getItem('grief-docs-theme')==='light'){document.documentElement.setAttribute('data-theme','light');var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content','#f7f7f8');}}catch(e){}</script>
 <style>
   :root {
     --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -33,12 +33,9 @@
     --text-2: #cfcfd2;
     --muted: #b4b4b4;
     --dim: #9a9a9a;
-    --faint: #707070;
 
     --accent: #7C3AED;
     --accent-light: #A78BFA;
-    --accent-dark: #6D28D9;
-    --active-bg: rgba(124, 58, 237, 0.14);
 
     --banner-bg: #140d09;
     --banner-text: #f76b15;
@@ -78,11 +75,8 @@
     --text-2: #3a3a41;
     --muted: #5a5a63;
     --dim: #6c6c76;
-    --faint: #8c8c96;
 
     --accent-light: #6D28D9;
-    --accent-dark: #5b21b6;
-    --active-bg: rgba(124, 58, 237, 0.09);
 
     --banner-bg: #fff3e6;
     --banner-text: #c2410c;
@@ -218,10 +212,8 @@
     backdrop-filter: blur(14px) saturate(140%);
   }
   .brand { display: inline-flex; align-items: center; margin-right: auto; text-decoration: none; }
-  .brand img { width: 124px; height: 28px; object-fit: contain; }
-  .brand-light { display: none; }
-  html[data-theme="light"] .brand-dark { display: none; }
-  html[data-theme="light"] .brand-light { display: block; }
+  .brand-logo { display: block; width: 124px; height: 28px; background: url("assets/grief-logo.svg") center / contain no-repeat; }
+  html[data-theme="light"] .brand-logo { background-image: url("assets/grief-logo-light.svg"); }
   .top-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
   .icon-btn {
     display: inline-grid;
@@ -412,12 +404,10 @@
   .note b, .note strong { color: var(--note-strong); font-weight: 600; }
   .note a { color: inherit; text-decoration-color: currentColor; opacity: 0.95; }
   .note a:hover { color: var(--note-title); }
-  .note code { border-color: rgba(59, 158, 255, 0.22); background: rgba(59, 158, 255, 0.13); color: var(--note-title); }
   .note-warn { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
   .note-warn .note-title, .note-warn .note-title .ic { color: var(--warn-title); }
   .note-warn b, .note-warn strong { color: var(--warn-strong); }
   .note-warn a:hover { color: var(--warn-title); }
-  html[data-theme="light"] .note { border-color: var(--note-border); }
 
   /* ---------- overview cards ---------- */
   .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 24px; }
@@ -531,9 +521,9 @@
   .rail-links a:hover { color: var(--text); }
   .rail-links .ic { width: 15px; height: 15px; color: var(--dim); }
   .rail-links .ext-arrow { margin-left: 2px; color: var(--dim); font-size: 11px; }
-  .powered { margin: 28px 0 0; color: var(--faint); font: 500 11px/1.6 var(--font-mono); }
+  .powered { margin: 28px 0 0; color: var(--dim); font: 500 11.5px/1.6 var(--font-mono); }
 
-  [id] { scroll-margin-top: calc(var(--header-h) + 20px); }
+  /* Anchor jumps: one offset owner (scroll-padding on html); the scroll spy reads the same value. */
 
   /* ---------- responsive ---------- */
   @media (max-width: 1320px) {
@@ -583,7 +573,7 @@
     .shot figcaption { padding: 12px 13px 13px; font-size: 13px; }
     .privacy-copy p { padding: 13px 14px; }
     .resource-row { gap: 6px 12px; }
-    .brand img { width: 108px; height: 24px; }
+    .brand-logo { width: 108px; height: 24px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -630,8 +620,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-menu"></use></svg>
   </button>
   <a class="brand" href="#top" aria-label="grief — Privileged Intents Use Cases">
-    <img class="brand-dark" src="assets/grief-logo.svg" alt="grief" width="124" height="28">
-    <img class="brand-light" src="assets/grief-logo-light.svg" alt="grief" width="124" height="28">
+    <span class="brand-logo" role="img" aria-label="grief"></span>
   </a>
   <div class="top-actions">
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme">
@@ -699,7 +688,7 @@
       <a href="https://grief.lat" target="_blank" rel="noopener">grief.lat <span class="ext-arrow" aria-hidden="true">↗</span></a>
     </div>
   </aside>
-  <div class="side-overlay" id="sideOverlay"></div>
+  <div class="side-overlay" id="sideOverlay" aria-hidden="true"></div>
 
   <main class="content" id="main">
     <article class="doc">
@@ -991,8 +980,10 @@
   function labelTheme() {
     if (themeBtn) themeBtn.setAttribute('aria-label', root.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   }
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
   function setTheme(theme) {
     root.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f7f7f8' : '#08080a');
     try { localStorage.setItem('grief-docs-theme', theme); } catch (e) {}
     labelTheme();
   }
@@ -1017,10 +1008,22 @@
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
   var overlay = document.getElementById('sideOverlay');
+  var sideClose = document.getElementById('sideClose');
+  var inertEls = ['.banner', '.topbar', '.content', '.rail', '.skip-link'].map(function (sel) { return document.querySelector(sel); }).filter(Boolean);
   function setNav(open) {
+    var wasOpen = document.body.classList.contains('nav-open');
     document.body.classList.toggle('nav-open', open);
     if (sidebar) sidebar.classList.toggle('open', open);
     if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    if (overlay) overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+    inertEls.forEach(function (el) {
+      if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
+    if (open) {
+      if (sideClose) sideClose.focus();
+    } else if (wasOpen) {
+      if (menuBtn) menuBtn.focus();
+    }
   }
   if (menuBtn) {
     menuBtn.addEventListener('click', function () {
@@ -1028,7 +1031,6 @@
     });
   }
   if (overlay) overlay.addEventListener('click', function () { setNav(false); });
-  var sideClose = document.getElementById('sideClose');
   if (sideClose) sideClose.addEventListener('click', function () { setNav(false); });
   if (sidebar) {
     Array.prototype.forEach.call(sidebar.querySelectorAll('a'), function (a) {
@@ -1037,7 +1039,22 @@
       });
     });
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (document.body.classList.contains('nav-open')) setNav(false);
+      return;
+    }
+    if (e.key !== 'Tab' || !document.body.classList.contains('nav-open') || !sidebar) return;
+    var focusables = Array.prototype.filter.call(sidebar.querySelectorAll('a[href], button:not([disabled])'), function (el) { return el.offsetParent !== null; });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && document.body.classList.contains('nav-open')) setNav(false);
+  });
 
   // Scroll spy for the rail and the sidebar
   var ids = ['top', 'server-members', 'presence', 'message-content', 'privacy'];
@@ -1046,7 +1063,9 @@
   var header = document.querySelector('.topbar');
   function spy() {
     if (!sections.length) return;
-    var offset = (header ? header.offsetHeight : 56) + 96;
+    var pad = parseFloat(getComputedStyle(root).scrollPaddingTop);
+    if (!pad || isNaN(pad)) pad = (header ? header.offsetHeight : 56) + 20;
+    var offset = pad + 8;
     var current = sections[0];
     for (var i = 0; i < sections.length; i++) {
       if (sections[i].getBoundingClientRect().top <= offset) current = sections[i];
