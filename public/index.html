@@ -736,7 +736,7 @@
 
     <figure class="shot">
       <a href="assets/presence-vanity-commands.jpg" target="_blank" rel="noopener"><img src="assets/presence-vanity-commands.jpg" alt="Discord channel #cmds showing vanity set, vanity channel, vanity role add and counter add online commands with grief replies." loading="lazy" decoding="async" width="1860" height="1030"></a>
-      <figcaption><b>Setting up the presence demo.</b> In <code>#cmds</code>, the presence demo is configured: the <code>@repping</code> role is created, the vanity word is set to <code>grief</code>, vanity awards go to <code>#welcome</code>, the <code>@repping</code> role is linked to the vanity word, and the online counter channel is created with <code>Online: {count}</code>. grief replies to each step with the result. The same settings are made with the slash commands <code>/server-tools vanity set</code>, <code>/server-tools vanity channel</code>, <code>/server-tools vanity role add</code> and <code>/server-tools counter add online</code>.</figcaption>
+      <figcaption><b>Setting up the presence demo.</b> In <code>#cmds</code>, the presence demo is set up with legacy @grief mention commands: the <code>@repping</code> role is created, the vanity word is set to <code>grief</code>, vanity awards go to <code>#welcome</code>, the <code>@repping</code> role is linked to the vanity word, and the online counter channel is created with <code>Online: {count}</code>. grief replies to each step with the result. Mention commands are not part of the Message Content request; the same settings are made with the slash commands <code>/server-tools vanity set</code>, <code>/server-tools vanity channel</code>, <code>/server-tools vanity role add</code> and <code>/server-tools counter add online</code>.</figcaption>
     </figure>
 
     <figure class="shot">
@@ -765,23 +765,23 @@
     <div class="section-head">
       <div>
         <h2>Message Content Intent</h2>
-        <p class="section-kicker">For reading message text to run commands, filters and server-configured automations.</p>
+        <p class="section-kicker">For automatic moderation, security filters, message logs and text automations.</p>
       </div>
       <span class="pill">Message Content</span>
     </div>
 
-    <p class="lead">grief reads message text to protect servers and run features that must see messages members send to each other. Slash commands already cover every member-facing command, and mentions, replies and DMs work without this intent. Message Content is requested only for the features below, which cannot work from a command because they must read messages that are not addressed to the bot.</p>
+    <p class="lead">grief reads message text to protect servers and run features that must see messages members send to each other. The commands for these features are slash commands, built with app command options, and mentions, replies and DMs work without this intent. Message Content is requested only for the features below, which cannot work from a command because they must read messages that are not addressed to the bot.</p>
 
     <h3>What grief uses it for</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>Auto-moderation</strong><span>Reads every message in protected channels and catches spam, excessive caps, mass mentions, Discord invites and links. Staff choose the thresholds and the action: delete, warn, timeout, kick or ban.</span></div>
+      <div class="feature"><strong>Auto-moderation</strong><span>Reads every message in protected channels and catches spam, excessive caps, mass mentions, Discord invites and links. Staff choose the thresholds and the action: delete, timeout, kick or ban.</span></div>
       <div class="feature"><strong>Word filters, ad guard and link guard</strong><span>Staff add their own blocked words. The ad guard blocks invite spam, advertising phrases and unauthorized links. The link guard deletes scam and phishing links before anyone clicks them.</span></div>
       <div class="feature"><strong>Watchlist and message logs</strong><span>Staff see what a watched member writes, including edits and deletions. The server log records message edit and delete events with the before and after text, author, channel and a jump link.</span></div>
       <div class="feature"><strong>Keyword auto-replies and text tools</strong><span>When any member writes a trigger word or phrase, grief replies or reacts. Starboard, quotes, counting, AFK replies, tickets, suggestions, applications, confessions and reminders also start from member text.</span></div>
     </div>
 
     <div class="callout">
-      <strong>Why slash commands, mentions and DMs are not enough.</strong> Every grief command is a slash command, built with app command options. grief also handles @mentions, replies to its messages and DMs, and none of these need the Message Content intent. Those paths only reach messages that are sent to the bot. A filter, a link guard or a keyword auto-reply must read messages that members send to each other, and a message log must read a message before and after an edit. A member who posts spam or a scam link does not run a slash command, so moderation and security cannot depend on app commands. Mention-prefix commands are not part of this request.
+      <strong>Why slash commands, mentions and DMs are not enough.</strong> Every command for these features is available as a slash command, built with app command options, and grief also answers legacy @grief mention commands. @mentions, replies to its messages and DMs do not need the Message Content intent, and mention-prefix commands are not part of this request. Those paths only reach messages that are sent to the bot. A filter, a link guard or a keyword auto-reply must read messages that members send to each other, and a message log must read a message before and after an edit. A member who posts spam or a scam link does not run a command, so moderation and security cannot depend on app commands.
     </div>
 
     <div class="callout">
